@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===================================================================== -->
+    <!-- Wizard Form View: Repeat Sale Order                                   -->
+    <!-- Allows user to choose a previous confirmed sale order for the customer -->
+    <!-- ===================================================================== -->
+    <record id="view_repeat_order_wizard" model="ir.ui.view">
+        <field name="name">repeat.sale.order.wizard.form</field>
+        <field name="model">repeat.sale.order.wizard</field>
+        <field name="arch" type="xml">
+
+            <form string="Choose Previous Sale Order">
+                <sheet>
+
+                    <group>
+                        <!-- Customer (readonly) -->
+                        <field name="partner_id" readonly="1"/>
+
+                        <!-- List of confirmed sale orders -->
+                        <field name="sale_order_id"/>
+
+                        <!-- Target sale order (hidden) -->
+                        <field name="active_sale_order_id" invisible="1"/>
+                    </group>
+
+                    <footer>
+                        <!-- Confirm Button -->
+                        <button name="action_fetch_order_lines"
+                                type="object"
+                                string="Fetch Order Lines"
+                                class="btn-primary"/>
+
+                        <!-- Cancel Button -->
+                        <button string="Cancel"
+                                class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+</odoo>

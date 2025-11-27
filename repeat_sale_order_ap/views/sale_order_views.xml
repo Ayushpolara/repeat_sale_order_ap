@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ========================================================================= -->
+        <!-- Inherit Sale Order Form: Add Repeat Order Option + Apply Button           -->
+        <!-- ========================================================================= -->
+        <record id="view_order_form_inherit_repeat_order" model="ir.ui.view">
+            <field name="name">sale.order.form.repeat.order</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Insert after Payment Term -->
+                <xpath expr="//field[@name='payment_term_id']" position="after">
+
+                    <!-- Wrapper for label + dropdown + button -->
+                    <div class="d-inline-flex align-items-center"
+                         style="gap: 8px; white-space: nowrap;">
+
+                        <!-- Label -->
+                        <label for="repeat_order_option"
+                               string="Repeat Order"
+                               style="white-space: nowrap;"/>
+
+                        <!-- Dropdown (Selection Field) -->
+                        <field name="repeat_order_option"
+                               nolabel="1"/>
+
+                        <!-- Apply Button -->
+                        <button name="action_apply_repeat_option"
+                                type="object"
+                                string="Apply"
+                                class="btn btn-primary"
+                                style="padding: 3px 10px;"/>
+
+                    </div>
+
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>
